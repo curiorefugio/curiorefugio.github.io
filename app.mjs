@@ -1,4 +1,4 @@
-import{chooseRelease,formatMiB,API,readReleaseResponse}from './release.mjs?v=20261223-5';
+import{chooseRelease,formatMiB,API,readReleaseResponse}from './release.mjs?v=20261223-6';
 document.documentElement.classList.add('js');
 const root=document.documentElement,pref=matchMedia('(prefers-reduced-motion: reduce)');
 let reduce=pref.matches;
@@ -28,5 +28,5 @@ const modelBtn=document.querySelector('#show-diorama'), modelHost=document.query
 function closeModel(){modelShown=false;model?.hide();modelHost.hidden=true;modelControls.hidden=true;sceneWindow.classList.remove('is-diorama');document.querySelector('.scene-tilt').hidden=false;modelBtn.setAttribute('aria-pressed','false')}
 document.querySelectorAll('[data-time]').forEach(b=>b.addEventListener('click',closeModel));
 modelBtn?.addEventListener('click',async()=>{if(modelShown)return;modelShown=true;modelBtn.setAttribute('aria-pressed','true');document.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed','false'));modelHost.hidden=false;sceneWindow.classList.add('is-diorama');document.querySelector('.scene-tilt').hidden=true;modelControls.hidden=false;document.getElementById('hero-caption').textContent='Maquete 3D • clique nas árvores ou na água';
- try{if(!modelPromise)modelPromise=import('./diorama.mjs?v=20261223-5').then(m=>m.mountDiorama(modelHost));model=await modelPromise;modelHost.querySelector('.diorama-status').hidden=true;if(modelShown)model.show();else model.hide()}catch(e){modelPromise=null;closeModel();document.querySelector('[data-time="day"]').click();document.getElementById('hero-caption').textContent='3D indisponível neste navegador. Exibindo o jogo.'}});
+ try{if(!modelPromise)modelPromise=import('./diorama.mjs?v=20261223-6').then(m=>m.mountDiorama(modelHost));model=await modelPromise;modelHost.querySelector('.diorama-status').hidden=true;if(modelShown)model.show();else model.hide()}catch(e){modelPromise=null;closeModel();document.querySelector('[data-time="day"]').click();document.getElementById('hero-caption').textContent='3D indisponível neste navegador. Exibindo o jogo.'}});
 document.querySelectorAll('[data-orbit]').forEach(b=>b.addEventListener('click',()=>{orbit=Math.max(.06,Math.min(1.18,orbit+Number(b.dataset.orbit)*.20));model?.setAngle(orbit)}));

@@ -55,3 +55,7 @@ html.motion-reduced .stage-flipping{animation:none!important}html:not(.js) .flig
 .motion-enabled .hero-art{animation:refuge-reveal 1.1s cubic-bezier(.23,.72,.31,1) both}
 @keyframes refuge-reveal{from{clip-path:inset(6% 12% 6% 0);opacity:.65}to{clip-path:inset(0 0 0 0);opacity:1}}
 @media(max-width:690px){.hero .hero-caption .liquid-tip{display:flex;gap:8px}.hero .hero-caption .liquid-tip span{font-size:.69rem}}
+
+/* OS reduced motion keeps the living scenes and gentle fades, without spatial travel. */
+.motion-reduced .feature[data-focused=true] .feature-media{outline:2px solid #8b9d6f;outline-offset:3px}
+.motion-reduced #pixel-transition{display:block;visibility:visible}
