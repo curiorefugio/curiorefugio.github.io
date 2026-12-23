@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Curió | Refúgio. Um simulador de vida em pixel art. Acompanhe um pequeno pássaro que vive, aprende e constrói o próprio caminho. Grátis para Windows.">
+<meta name="theme-color" content="#213b2d"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="experience.css">
+<title>Curió | Refúgio • Um jogo de vida autônoma</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Curió | Refúgio"><meta property="og:description" content="Acompanhe a vida de um pequeno pássaro que explora, aprende e constrói seu próprio refúgio. Jogo gratuito para Windows.">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="wrap nav"><a href="#inicio" class="brand" aria-label="Curió Refúgio, início"><img src="assets/favicon.svg" alt="" width="30" height="30"><span>Curió<span class="brand-sub">REFÚGIO</span></span></a>
+  <nav aria-label="Navegação principal"><a href="#jogo">O jogo</a><a href="#jornada">A jornada</a><a href="#instalacao">Instalação</a></nav>
+  <div class="nav-actions"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Reduzir movimento" title="Reduzir movimento"><span aria-hidden="true">◐</span><span class="motion-word">Movimento</span></button><a href="#download" class="mini-download">Download</a></div></div>
+</header>
+<main id="main">
+<section id="inicio" class="hero wrap">
+ <div class="hero-copy">
+   <p class="kicker"><span class="edition-dot"></span> UM JOGO DE VIDA AUTÔNOMA</p>
+   <h1>A vida acontece.</h1><p class="hero-line">Mesmo quando você<br>não está olhando.</p>
+   <p class="intro">Curió tem seu próprio mundo. Ele explora, aprende, cria e enfrenta dias bons e ruins. Você acompanha cada descoberta no ritmo dele.</p>
+   <div class="actions"><a class="btn primary" href="https://github.com/nathanmizael-pixel/curio-releases/releases/latest" data-download>Baixar para Windows <span class="dl-mark" aria-hidden="true">↓</span></a><a class="text-link" href="#jogo">Conhecer o jogo</a></div>
+   <p class="release-meta" data-release-status>Gratuito · Windows 10/11 · ZIP portátil</p>
+ </div>
+ <div class="hero-art">
+   <div class="scene-toolbar"><div class="view-label"><span class="view-dot"></span> O REFÚGIO</div><div class="time-switch" role="group" aria-label="Demonstração de horário"><button type="button" id="show-diorama" aria-pressed="false">Maquete 3D</button><button type="button" data-time="day" aria-pressed="true">Dia</button><button type="button" data-time="night" aria-pressed="false">Noite</button></div></div>
+   <div class="scene-window" data-parallax>
+     <div class="scene-tilt">
+       <img class="scene-image" src="assets/hero.webp" width="960" height="540" alt="O refúgio do Curió, com vegetação, abrigo e lago em pixel art" fetchpriority="high">
+       <div class="scene-shadows" aria-hidden="true"></div>
+       <img class="scene-foreground" src="assets/foreground.png" alt="" aria-hidden="true">
+       <img class="scene-bird" src="assets/bird-idle.webp" alt="" aria-hidden="true">
+       <canvas id="night-reveal" class="night-reveal" aria-hidden="true"></canvas><canvas id="pixel-transition" class="pixel-transition" aria-hidden="true"></canvas><div class="motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+     </div>
+     <div id="diorama-host" class="diorama-host" hidden><span class="diorama-status" role="status">Preparando a maquete…</span></div>
+   </div>
+   <div class="hero-caption"><span id="hero-caption">Arte e cenário do próprio jogo</span><span class="liquid-tip">Mova o cursor sobre a cena para revelar a noite.</span><span id="diorama-controls" hidden><button type="button" data-orbit="-1" aria-label="Girar maquete para a esquerda">←</button><button type="button" data-orbit="1" aria-label="Girar maquete para a direita">→</button></span><button type="button" class="clip-link" data-clip="flight" aria-label="Ver demonstração de voo">▶&nbsp; Ver o Curió voar</button></div>
+ </div>
+</section>
+<section id="jogo" class="world-section">
+ <div class="wrap section-head reveal"><div><p class="kicker">A experiência</p><h2>Não é só um mascote.</h2></div><p>Ele tem curiosidade, necessidades, emoções e uma história própria. O mundo continua a partir de suas decisões.</p></div>
+ <div class="wrap features">
+  <article class="feature reveal"><div class="feature-media"><img src="assets/read.webp" alt="Curió consultando um livro no seu refúgio" loading="lazy"><span class="media-tag">Aprender</span></div><h3>Pensar e descobrir</h3><p>Estuda, pesquisa e guarda lembranças que influenciam suas próximas escolhas.</p></article>
+  <article class="feature reveal"><div class="feature-media"><img src="assets/paint.webp" alt="Curió no cavalete de pintura" loading="lazy"><span class="media-tag">Criar</span><button class="clip-button" type="button" data-clip="paint" aria-label="Ver demonstração de pintura">▶</button></div><h3>As pequenas criações</h3><p>Pinta, escreve e constrói objetos. A evolução aparece no cenário e na galeria.</p></article>
+  <article class="feature reveal"><div class="feature-media"><img src="assets/build.webp" alt="Curió trabalhando em uma construção" loading="lazy"><span class="media-tag">Construir</span></div><h3>Um lugar para chamar de lar</h3><p>Melhora o abrigo aos poucos, com recursos, aprendizado e trabalho próprio.</p></article><article class="feature reveal"><div class="feature-media"><img src="assets/garden.webp" alt="Horta do refúgio" loading="lazy"><span class="media-tag">Cuidar</span></div><h3>Cada semente tem seu tempo</h3><p>Planta e cultiva, conforme as necessidades e condições do próprio mundo.</p></article>
+  </div>
+ <div class="wrap gallery-nav" aria-label="Navegação da galeria"><button type="button" data-gallery="-1" aria-label="Cena anterior">←</button><span id="gallery-counter" aria-live="polite">01 / 04</span><button type="button" data-gallery="1" aria-label="Próxima cena">→</button></div>
+</section>
+<section id="passeio" class="flight-story">
+ <div class="story-sticky">
+  <div class="story-copy"><p class="kicker">01 / Uma vida em movimento</p><h2>O mundo não<br>espera por você.</h2><p>Voe pelo refúgio e veja um dia de cada vez.</p><a href="#jornada" class="text-link">Ir para a jornada ↓</a></div>
+  <div class="story-perspective" aria-hidden="true">
+    <div class="story-plane" data-story="0"><img src="assets/hero.webp" loading="lazy" alt=""><span>01 · O primeiro refúgio</span></div>
+    <div class="story-plane" data-story="1"><img src="assets/garden.webp" loading="lazy" alt=""><span>02 · Cultivar e cuidar</span></div>
+    <div class="story-plane" data-story="2"><img src="assets/paint.webp" loading="lazy" alt=""><span>03 · Imaginar e criar</span></div>
+    <div class="story-plane" data-story="3"><img src="assets/night.webp" loading="lazy" alt=""><span>04 · Quando anoitece</span></div>
+    <div class="story-flight-bird" aria-hidden="true"></div>
+  </div>
+  <div class="story-progress" aria-hidden="true"><i></i><span>01 / 04</span></div>
+ </div>
+</section>
+<section id="apresentacao" class="film-section">
+ <div class="wrap film-inner reveal">
+  <div class="film-copy"><p class="kicker">Apresentação oficial</p><h2>Conheça o Curió.</h2><p>Uma visita ao seu pequeno mundo. Veja como ele vive, por que o refúgio existe e como começar a sua própria jornada.</p><button type="button" class="film-play" data-clip="intro"><span aria-hidden="true">▶</span> Assistir à apresentação <small>1:48</small></button><p class="film-note">A voz é exclusiva deste vídeo. No jogo, o Curió se expressa por piados, ações e textos.</p></div>
+  <button type="button" class="film-poster" data-clip="intro" aria-label="Assistir ao vídeo de apresentação do Curió"><img src="assets/apresentacao-poster.webp" width="540" height="960" alt="" loading="lazy"><span class="film-reel-label">VÍDEO DE APRESENTAÇÃO</span><span class="film-poster-play" aria-hidden="true">▶</span></button>
+ </div>
+</section>
+<section id="jornada" class="journey wrap">
+  <div class="journey-copy reveal"><p class="kicker">A jornada</p><h2>Cada dia deixa uma marca.</h2><p>O calendário acompanha o tempo real de Brasília. Com sua permissão, o clima do computador inspira as reações do Curió.</p><p>A mudança vem com o tempo, não com um botão de acelerar.</p>
+  <div class="stage-switch" role="group" aria-label="Visualizar estágios de moradia"><button class="stage" data-stage="0" aria-pressed="false">Abrigo inicial</button><button class="stage active" data-stage="1" aria-pressed="true">Próximas etapas</button></div>
+  <p class="stage-note" id="stage-note">Visualização demonstrativa de uma etapa posterior; leva tempo, materiais e prática.</p></div>
+  <div class="journey-art reveal" data-parallax><div class="journey-image"><img id="stage-image" src="assets/home-next.webp" alt="Refúgio desenvolvido em etapa posterior" loading="lazy" width="960" height="540"></div><span class="caption">Cenário demonstrativo · a progressão é gradual</span></div>
+</section>
+<section class="note-section">
+ <div class="wrap note-inner reveal"><div class="notebook" aria-hidden="true"><div class="notebook-pages"></div><div class="notebook-cover"><span>Curió</span><small>Diário de campo</small><div class="leaf-mark">✿</div></div></div><div><p class="kicker">O propósito</p><h2>Uma vida livre.</h2><p>O refúgio foi criado para acompanhar a autonomia de um pássaro. Na natureza, o curió é classificado globalmente como pouco preocupante, mas a captura ilegal ameaça populações locais. Aqui, valorizamos a liberdade e a curiosidade da ave.</p><p class="sources"><a href="https://datazone.birdlife.org/species/factsheet/chestnut-bellied-seed-finch-sporophila-angolensis" rel="noopener noreferrer" target="_blank">BirdLife</a> · <a href="https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/passaros-canoros-brasileiros-ameacados-de-extincao-ganham-protecao-especial/" rel="noopener noreferrer" target="_blank">Ibama</a></p></div></div>
+</section>
+<section id="instalacao" class="install wrap"><div class="section-head reveal"><div><p class="kicker">Comece aqui</p><h2>Três passos para entrar.</h2></div><p>Instalação portátil, sem Python ou Node.js.</p></div><ol class="steps reveal"><li><span class="step-no">1</span><div><h3>Baixe o ZIP portátil</h3><p>Utilize o botão oficial de download. Não execute o jogo de dentro do ZIP.</p></div></li><li><span class="step-no">2</span><div><h3>Extraia a pasta inteira</h3><p>Mantenha todos os arquivos juntos em uma pasta de sua escolha.</p></div></li><li><span class="step-no">3</span><div><h3>Abra Curio.exe</h3><p>O launcher verifica atualizações oficiais. A jornada fica salva separadamente.</p></div></li></ol>
+ <aside class="security reveal"><strong>Sobre o aviso do Windows</strong><p>O executável ainda não possui assinatura comercial Authenticode. Confira a procedência dos arquivos e não desative as proteções do sistema. As atualizações do launcher usam verificação criptográfica própria.</p></aside>
+</section>
+<section id="download" class="download-section"><div class="wrap download-inner reveal"><div><p class="kicker">Disponível para Windows</p><h2>Comece sua jornada.</h2><p>Gratuito, single-player e com uma vida única para cada instalação.</p><p class="release-meta" data-release-status>Consulte a versão mais recente no canal oficial.</p></div><div class="download-panel"><a class="btn primary" href="https://github.com/nathanmizael-pixel/curio-releases/releases/latest" data-download>Baixar para Windows <span class="dl-mark" aria-hidden="true">↓</span></a><a href="https://github.com/nathanmizael-pixel/curio-releases/releases" class="text-link" target="_blank" rel="noopener noreferrer">Histórico de versões</a><details id="checksum" hidden><summary>Verificar SHA-256 do arquivo</summary><code id="checksum-value"></code><button type="button" id="copy-hash">Copiar código</button><span id="copy-status" role="status"></span></details></div></div></section>
+<section class="faq wrap"><h2>Perguntas frequentes</h2><details><summary>É preciso pagar para jogar?</summary><p>Não. O jogo é distribuído gratuitamente no canal oficial. A IA online é opcional e pode utilizar uma chave própria do Groq, sujeita aos limites do serviço.</p></details><details><summary>Eu controlo o Curió?</summary><p>Você acompanha o mundo e pode interagir com o Curió, mas as decisões, os desejos e as atividades são dele.</p></details><details><summary>Ele fala com voz humana?</summary><p>Não. No jogo, ele faz sons de pássaro e se expressa através das ações e dos textos da interface. A voz utilizada em vídeos de apresentação é ficcional.</p></details><details><summary>O que acontece quando o jogo atualiza?</summary><p>O launcher consulta versões oficiais. Instalações são verificadas e a jornada fica fora da pasta de instalação para ser preservada.</p></details></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div class="brand"><img src="assets/favicon.svg" alt="" width="30" height="30"><span>Curió<span class="brand-sub">REFÚGIO</span></span></div><p>Um projeto independente, feito para acompanhar a vida.<br><a href="https://opengameart.org/content/isometric-building-interiors" target="_blank" rel="noopener noreferrer">RatMoleRat (CC0)</a> · <a href="https://kipperfalcon.itch.io/2d-isometric-forest-pixel-art" target="_blank" rel="noopener noreferrer">KipperFalcon (CC0)</a></p><a href="#inicio">Voltar ao início</a><a href="https://github.com/nathanmizael-pixel/curio-releases/releases" rel="noopener noreferrer" target="_blank">Releases oficiais</a></div></footer>
+<dialog id="clip-dialog" aria-labelledby="clip-title"><div class="clip-header"><h3 id="clip-title">Curió em movimento</h3><button id="clip-close" type="button" aria-label="Fechar vídeo">×</button></div><video id="clip-video" controls playsinline preload="none"></video><p class="clip-caption">Demonstração do jogo, sem dados pessoais.</p></dialog><script type="module" src="app.mjs"></script><script type="module" src="experience.mjs"></script>
+</body></html>
+
+
+
