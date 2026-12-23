@@ -1,0 +1,21 @@
+CURIÓ | REFÚGIO • KIT DE IMPRENSA
+Versão do kit: 23 de dezembro de 2026
+
+SOBRE
+Curió | Refúgio é um simulador de vida autônoma em pixel art, gratuito para Windows.
+O pássaro tem sua própria rotina, curiosidade, desejos, memórias e sentimentos; explora, estuda, pinta, constrói e transforma seu ambiente gradualmente.
+O calendário acompanha a hora real de Brasília. O clima local pode influenciar sua vida, com permissão.
+É um jogo single-player em desenvolvimento. O Curió não fala com voz humana dentro do jogo; a voz do vídeo explicativo é uma apresentação ficcional.
+Site oficial: https://curiorefugio.github.io/
+Download oficial e versões: https://github.com/nathanmizael-pixel/curio-releases/releases/latest
+
+UTILIZAÇÃO
+Você pode usar estes materiais de divulgação em conteúdos editoriais, lives, análises e publicações sobre Curió | Refúgio, com crédito ao projeto e link oficial. Não venda ou redistribua o jogo por canais não oficiais, não sinalize parceria oficial sem autorização e não use recursos para anunciar outros produtos.
+As imagens foram exportadas em 3840x2160 a partir dos recursos visuais existentes, preservando pixel art por escala nearest-neighbor; não são capturas originalmente em 4K. A imagem de progressão é uma demonstração de uma etapa futura, não uma conquista registrada da jornada.
+Nada neste kit inclui código-fonte, saves, credenciais ou instalador. O vídeo de apresentação não representa fala humana durante a jogabilidade.
+
+CRÉDITOS
+Curió | Refúgio — projeto independente brasileiro.
+Arte e recursos do projeto; cenários demonstrativos incluem contribuições CC0 de RatMoleRat (https://opengameart.org/content/isometric-building-interiors) e KipperFalcon (https://kipperfalcon.itch.io/2d-isometric-forest-pixel-art); sprite de pássaro rmazanek (CC0, https://opengameart.org/content/bird-2), quando aplicável.
+
+Clipes verticais de voo e pintura: trechos limpos sem áudio ou texto, ampliados e reenquadrados a partir de demonstrações visuais existentes, para edição em vídeos sobre o jogo.
