@@ -40,7 +40,7 @@
 .js .section-head.reveal.visible,.js .journey-art.reveal.visible{clip-path:inset(0)}
 @media(max-width:900px){.hero.wrap{padding-inline:30px;gap:25px}.features.gallery-active{height:355px}.hero h1{font-size:clamp(3.4rem,6vw,4.6rem)}.story-sticky{grid-template-columns:.8fr 1.2fr;padding:30px;gap:12px}.story-copy h2{font-size:3.1rem}}
 @media(max-width:690px){.hero.wrap{display:flex;min-height:0;padding:38px 20px 50px}.hero h1{font-size:3.6rem}.hero-line{color:#d1e1ba}.hero .hero-caption{padding-left:10px;gap:6px}.hero .liquid-tip{display:none}.world-section{padding:54px 0}.features.gallery-active{height:330px;perspective:760px}.features.gallery-active .feature{width:65%;max-width:330px}.features.gallery-active .feature:not([data-focused=true]) h3,.features.gallery-active .feature:not([data-focused=true]) p{opacity:0}.gallery-nav{margin-top:8px}.story-sticky{top:66px;height:calc(100svh - 66px);grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:30px 18px 55px;gap:0}.story-copy h2{font-size:2.9rem}.story-copy p:not(.kicker){margin:13px 0;font-size:.9rem}.story-copy .kicker{margin-bottom:12px}.story-perspective{min-height:220px;max-height:360px}.story-plane{width:90%}.story-plane span{font-size:.7rem}.story-flight-bird{width:18%;left:0;bottom:18%}.flight-story{min-height:265vh}.story-progress{left:20px;right:20px;bottom:20px}.motion-reduced .gallery-active{grid-template-columns:1fr}.motion-reduced .story-perspective,.static-story .story-perspective{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.stage-flipping{animation:none!important}.js .reveal{clip-path:none!important}.story-flight-bird{display:none}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-enabled) .stage-flipping{animation:none!important}html:not(.motion-enabled).js .reveal{clip-path:none!important}html:not(.motion-enabled) .story-flight-bird{display:none}}
 
 
 .story-copy{background:linear-gradient(90deg,#183428 60%,#18342800);padding-right:8px}.story-perspective{pointer-events:none}.features.gallery-active{height:clamp(300px,35vw,455px)}
@@ -50,3 +50,11 @@
 
 /* Calm timing, with immediate access to the underlying content for reduced motion. */
 html.motion-reduced .stage-flipping{animation:none!important}html:not(.js) .flight-story{min-height:auto}html:not(.js) .story-sticky{position:relative;top:auto;height:auto;grid-template-columns:1fr;padding-block:40px}html:not(.js) .story-perspective{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:12px}html:not(.js) .story-plane{position:relative;opacity:1;width:100%}html:not(.js) .story-flight-bird,html:not(.js) .story-progress,html:not(.js) .gallery-nav{display:none}
+
+#demo-reveal{background:transparent;color:#e0e5d6;border:1px solid #94ad7d;border-radius:2px;padding:5px 11px;font-size:.76rem;cursor:pointer;min-height:30px}
+#demo-reveal[aria-pressed=true]{background:#d3dfa9;color:#1d3628}
+.hero .hero-caption .liquid-tip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:5px}
+.hero .hero-caption .liquid-tip span{font-size:.74rem}
+.motion-enabled .hero-art{animation:refuge-reveal 1.1s cubic-bezier(.23,.72,.31,1) both}
+@keyframes refuge-reveal{from{clip-path:inset(6% 12% 6% 0);opacity:.65}to{clip-path:inset(0 0 0 0);opacity:1}}
+@media(max-width:690px){.hero .hero-caption .liquid-tip{display:flex;gap:8px}.hero .hero-caption .liquid-tip span{font-size:.69rem}.hero .hero-caption #demo-reveal{font-size:.72rem}}
